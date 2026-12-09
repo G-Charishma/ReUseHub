@@ -73,3 +73,30 @@ For any accepted request, the buyer can show their handoff QR and the seller sca
 - Uploaded photos are stored locally under `uploads\`; accepted extensions are PNG, JPG/JPEG, GIF, and WEBP, with a 5 MB request limit.
 - Chart.js and Bootstrap are loaded from public CDNs. No paid API or external AI service is used.
 - For a production deployment, use HTTPS, a managed secret, a production WSGI server, stronger account recovery and email verification, and review the data retention/privacy requirements for your campus.
+- 
+- # ReUseHub – Campus Reuse & Exchange Platform
+
+🚀 **Live Demo:** https://reusehub-gvqi.onrender.com
+
+ReUseHub is a campus marketplace that helps students sell, donate, exchange, and reuse useful items.
+
+## Features
+- Student Registration and Login
+- Buy, Sell, Donate and Exchange Items
+- Search and Filter Items
+- Wishlist
+- Item Request Management
+- QR-based Payment and Handoff
+- Admin Dashboard
+- Reuse Impact Dashboard
+
+## Technologies Used
+- Python Flask
+- SQLite
+- HTML5, CSS3
+- Bootstrap 5
+- JavaScript
+- Jinja2
+
+## Live Website
+👉 https://reusehub-gvqi.onrender.com
