@@ -1,102 +1,142 @@
-# ReUseHub – Campus Reuse & Exchange Platform
+# 🌱 ReUseHub – Campus Reuse & Exchange Platform
 
-ReUseHub is a responsive campus marketplace built with Flask, SQLite, Jinja2, Bootstrap 5, and vanilla JavaScript. Students can list useful items for sale, donation, or exchange; request items; save favorites; and track completed handoffs and their community's reuse activity.
+\<p align="center">   \<strong>A Smart Campus Marketplace for Reusing, Sharing and Exchanging Items\</strong> \</p>
 
-## Features
+\<p align="center">   🚀 \<a href="[https://reusehub-gvqi.onrender.com](https://reusehub-gvqi.onrender.com)">\<strong>Live Demo – Visit ReUseHub\</strong>\</a> \</p>
 
-- Student registration and login with Werkzeug password hashing and Flask sessions.
-- SQLite persistence with foreign keys, constraints, indexes, and idempotent sample data.
-- Item browsing with search, category/condition/type filters, price sorting, and simple keyword-based matching suggestions.
-- Listing creation, editing, image uploads, owner-only listing management, wishlist, recently viewed tracking, and report submissions.
-- Request lifecycle with seller acceptance/rejection, item reservation, duplicate active-request prevention, notifications, and completed handoff records.
-- Accepted sale requests show a UPI payment QR; buyers also get a one-time handoff QR that sellers scan to confirm completion.
-- Admin-only dashboard for users, listings, reports, transactions, and overall statistics.
-- Reuse impact dashboard with database-backed counts and category/monthly charts. Environmental outcomes are identified as estimates.
-- CSRF protection for forms, upload type/size restrictions, parameterized SQL, and ownership/role checks.
+---
 
-## Requirements
+## 📌 About the Project
 
-- Windows 10/11
-- Python 3.10 or newer
-- Internet access for the Bootstrap, Bootstrap Icons, Google Fonts, and Chart.js CDN assets (the application and database run locally).
+ReUseHub is a responsive campus marketplace developed using Flask and SQLite. It provides a platform for students to sell, donate, exchange, and reuse useful items such as books, calculators, lab coats, electronics, stationery, and other college essentials.
 
-## Run on Windows
+The main goal is to reduce campus waste, promote sustainability, and help students access affordable resources.
 
-Open PowerShell in this project folder and run:
+## ✨ Key Features
+
+- 👨‍🎓 Student Registration and Login
+- 📦 Create, Edit and Manage Item Listings
+- 🔍 Search and Filter Items
+- 💚 Wishlist and Recently Viewed Items
+- 🔄 Buy, Sell, Donate and Exchange Options
+- 📩 Item Request and Notification Management
+- 📱 UPI Payment QR and Handoff QR
+- 🛡️ Admin Dashboard
+- 📊 Reuse Impact Dashboard
+- 📈 Community Activity Statistics
+- 🔐 Secure Password Hashing and CSRF Protection
+
+## 🛠️ Technologies Used
+
+| Technology  | Purpose               |
+| ----------- | --------------------- |
+| Python      | Backend Programming   |
+| Flask       | Web Framework         |
+| SQLite      | Database              |
+| HTML5       | Web Structure         |
+| CSS3        | Styling               |
+| Bootstrap 5 | Responsive Design     |
+| JavaScript  | Frontend Interactions |
+| Jinja2      | Template Rendering    |
+
+## 🖥️ Project Screenshots
+
+\<!-- Add your project screenshots here -->
+
+## ⚙️ Installation and Setup
+
+### Requirements
+
+- Python 3.10 or above
+- Git
+- Internet connection
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/G-Charishma/ReUseHub.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd ReUseHub
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+py -3 -m venv .venv
+```
+
+### Step 4: Activate the Environment
 
 ```powershell
-py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Dependencies
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### Step 6: Run the Application
+
+```bash
 python app.py
 ```
 
-If PowerShell blocks activation, allow it for the current terminal only:
+Open your browser:
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
+[http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-Open <http://127.0.0.1:5000> in a browser. The SQLite database (`reusehub.db`) and uploaded item photos (`uploads\`) are created automatically. Stop the local server with **Ctrl+C**.
+## 🗄️ Database
 
-## Demo administrator
+ReUseHub uses SQLite for storing:
 
-- **Email:** `admin@reusehub.local`
-- **Password:** `ChangeMe123!`
-- Admin sign-in: <http://127.0.0.1:5000/admin/login>
+- Student accounts
+- Item listings
+- Item requests
+- Notifications
+- Wishlist entries
+- Reports
+- Transactions
+- Recently viewed items
 
-The demo account is created automatically on first startup and the password is stored as a Werkzeug hash. **Change the demo password and set a unique `REUSEHUB_SECRET_KEY` before using this application outside a local demonstration.** The application uses a development fallback secret only to make a fresh local demo easy to run. To generate a key in PowerShell, run:
+The database and upload directories are initialized automatically when the application starts.
 
-```powershell
-python -c "import secrets; print(secrets.token_hex(32))"
-$env:REUSEHUB_SECRET_KEY = "paste-the-generated-value-here"
-```
+## 📱 QR Payment and Handoff
 
-Set the environment variable before launching `python app.py`. The admin login page accepts only users whose database role is `admin`; ordinary student accounts are denied access.
+- Sellers can add their UPI ID through their profile.
+- Buyers can view a UPI payment QR after a sale request is accepted.
+- A separate handoff QR helps sellers confirm item delivery.
+- Payments are completed externally through the buyer's UPI application.
 
-## QR payments and handoffs
+## 🌍 Live Deployment
 
-Sellers add or update their UPI ID from **Profile**. After accepting a sale request, the buyer sees a QR with the seller, amount, and INR currency encoded for their UPI app. The payment happens outside ReUseHub: the seller must verify receipt in their UPI app and confirm it on the handoff page. ReUseHub does not initiate, process, or independently verify payments.
+**Live Website:** [https://reusehub-gvqi.onrender.com](https://reusehub-gvqi.onrender.com)
 
-For any accepted request, the buyer can show their handoff QR and the seller scans it with a phone camera. The seller must be signed in to confirm the handoff; the QR cannot complete a request by itself. To use QR scans across devices, set `REUSEHUB_PUBLIC_URL` to the app's HTTPS URL reachable by both users before starting the server. Without it, QR links use the host from the current request, which is suitable only when that host is reachable by the scanning device.
+**GitHub Repository:** [https://github.com/G-Charishma/ReUseHub](https://github.com/G-Charishma/ReUseHub)
 
-## Database and sample items
+## 🔒 Security
 
-`schema.sql` defines users, items, requests, notifications, wishlist entries, reports, transactions, and recently viewed items. `database.py` runs the schema and upgrades existing databases with the UPI, handoff-token, and payment-status fields on startup. It inserts the demonstration administrator and sample listings only when needed. Sample listings are inserted only when the item table is empty, so restarting the app does not duplicate them. Delete `reusehub.db` only if you intentionally want to reset the local demo data.
+- Werkzeug password hashing
+- Flask session management
+- CSRF protection
+- Parameterized SQL queries
+- File upload restrictions
+- Role-based access control
 
-## Notes
+For production use, configure a unique secret key, secure administrator credentials, HTTPS, and persistent storage for the database and uploaded images.
 
-- Sale prices use Indian rupees (₹); donation and exchange listings do not have a cash price.
-- Contact details are shown only on the student's listing form and can be entered as a preferred contact method. Coordinate item handoffs safely in public campus locations.
-- Uploaded photos are stored locally under `uploads\`; accepted extensions are PNG, JPG/JPEG, GIF, and WEBP, with a 5 MB request limit.
-- Chart.js and Bootstrap are loaded from public CDNs. No paid API or external AI service is used.
-- For a production deployment, use HTTPS, a managed secret, a production WSGI server, stronger account recovery and email verification, and review the data retention/privacy requirements for your campus.
-- 
-- # ReUseHub – Campus Reuse & Exchange Platform
+## 🎯 Project Objective
 
-🚀 **Live Demo:** https://reusehub-gvqi.onrender.com
+To encourage sustainable consumption among students by creating a digital platform that makes sharing, exchanging, donating, and reusing campus resources simple and accessible.
 
-ReUseHub is a campus marketplace that helps students sell, donate, exchange, and reuse useful items.
+---
 
-## Features
-- Student Registration and Login
-- Buy, Sell, Donate and Exchange Items
-- Search and Filter Items
-- Wishlist
-- Item Request Management
-- QR-based Payment and Handoff
-- Admin Dashboard
-- Reuse Impact Dashboard
-
-## Technologies Used
-- Python Flask
-- SQLite
-- HTML5, CSS3
-- Bootstrap 5
-- JavaScript
-- Jinja2
-
-## Live Website
-👉 https://reusehub-gvqi.onrender.com
+\<p align="center">
+&#x20; 🌱 \<strong>Reuse More. Waste Less. Build a Sustainable Campus!\</strong>
+\</p>
